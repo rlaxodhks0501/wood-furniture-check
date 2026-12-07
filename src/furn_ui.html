@@ -1,0 +1,132 @@
+<header class="topbar">
+  <div class="tb-title">목재 가구 구조 검토 <b class="tb-ver">v11 · 가구판</b> <span>판재·결·수종·재료로 가구가 몇 kg을 몇 년 버티는지</span></div>
+  <nav class="tb-tabs" role="tablist">
+    <button type="button" class="tb-tab on" id="tabFurn" role="tab" aria-selected="true">가구 검토</button>
+    <button type="button" class="tb-tab" id="tabPlate" role="tab" aria-selected="false">선반 판재 상세</button>
+  </nav>
+</header>
+<div id="furnView" class="fv">
+  <div class="fv-side">
+    <section class="fv-step">
+      <h3><i>1</i>가구 종류</h3>
+      <div class="fv-presets" id="fvPresets">
+        <button type="button" data-p="bookcase" class="on">책장</button>
+        <button type="button" data-p="range">렌지대·수납장</button>
+        <button type="button" data-p="tv">낮은 TV장</button>
+        <button type="button" data-p="table">식탁·책상</button>
+      </div>
+    </section>
+    <section class="fv-step">
+      <h3><i>2</i>재료</h3>
+      <label class="fv-l">재료<select id="fMat">
+        <option value="solid">원목·집성목</option><option value="plywood">자작나무 합판</option>
+        <option value="mdf">MDF</option><option value="pb">파티클보드(PB)</option></select></label>
+      <div id="fWoodRow">
+        <label class="fv-l">수종<select id="fSpecies"></select></label>
+        <label class="fv-l">나뭇결 각도 (선반·상판) <b id="fThetaV"></b><input type="range" id="fTheta" min="0" max="45" step="1" value="5"></label>
+      </div>
+      <p class="fv-src" id="fMatSrc"></p>
+    </section>
+    <section class="fv-step">
+      <h3><i>3</i>크기</h3>
+      <div id="fDimsBook">
+        <div class="fv-grid3">
+          <label class="fv-l">높이<input type="number" id="fH" min="200" max="2600" step="10"><em>mm</em></label>
+          <label class="fv-l">폭<input type="number" id="fW" min="200" max="2400" step="10"><em>mm</em></label>
+          <label class="fv-l">깊이<input type="number" id="fD" min="100" max="800" step="10"><em>mm</em></label>
+        </div>
+        <div class="fv-grid2">
+          <label class="fv-l">가로판 개수<input type="number" id="fN" min="2" max="10" step="1"></label>
+          <label class="fv-l">바닥에서 띄운 높이<input type="number" id="fBase" min="0" max="300" step="10"><em>mm</em></label>
+        </div>
+        <label class="fv-check"><input type="checkbox" id="fDiv"> 가운데 칸막이 (바닥까지)</label>
+        <label class="fv-l">선반 고정 방식<select id="fJoint"><option value="pin">선반 핀에 얹음</option><option value="fixed">홈파기·나사로 고정</option></select></label>
+        <label class="fv-check"><input type="checkbox" id="fBack"> 뒤판 있음 (옆으로 쏠림 방지)</label>
+      </div>
+      <div id="fDimsTable" hidden>
+        <div class="fv-grid3">
+          <label class="fv-l">길이<input type="number" id="fTL" min="300" max="3000" step="10"><em>mm</em></label>
+          <label class="fv-l">높이<input type="number" id="fTH" min="300" max="1200" step="10"><em>mm</em></label>
+          <label class="fv-l">깊이<input type="number" id="fTD" min="300" max="1500" step="10"><em>mm</em></label>
+        </div>
+        <div class="fv-grid2">
+          <label class="fv-l">다리 모양<select id="fLegShape"><option value="square">각진 다리</option><option value="round">둥근 다리</option></select></label>
+          <label class="fv-l">다리 굵기<input type="number" id="fLegA" min="15" max="150" step="5"><em>mm</em></label>
+        </div>
+        <label class="fv-l">다리 위치 (끝에서 다리 중심까지)<input type="number" id="fInset" min="20" max="600" step="10"><em>mm</em></label>
+        <label class="fv-check"><input type="checkbox" id="fApron"> 상판 아래 테두리 보</label>
+        <div class="fv-grid2" id="fApronRow">
+          <label class="fv-l">테두리 높이<input type="number" id="fApH" min="30" max="200" step="5"><em>mm</em></label>
+          <label class="fv-l">테두리 두께<input type="number" id="fApT" min="10" max="60" step="2"><em>mm</em></label>
+        </div>
+      </div>
+      <label class="fv-l"><span id="fTLabel">판재 두께</span> <b id="fTV"></b>
+        <span class="fv-chips" id="fTChips"></span></label>
+    </section>
+    <section class="fv-step">
+      <h3><i>4</i>올릴 물건</h3>
+      <div id="fLoadsBook">
+        <div class="fv-row"><button type="button" class="fv-mini" id="fFill">책 꽉 채우기</button><button type="button" class="fv-mini" id="fEmpty">모두 비우기</button></div>
+        <table class="fv-loads"><thead><tr><th>판</th><th>무게(kg)</th><th>올리는 방식</th></tr></thead><tbody id="fLoadRows"></tbody></table>
+        <p class="fv-src">책 꽉 채우기 = 선반 길이 1 m당 약 40 kg (양장본 기준)</p>
+      </div>
+      <div id="fLoadsTable" hidden>
+        <label class="fv-l">상판 위에 고르게<input type="number" id="fTLoad" min="0" max="500" step="5"><em>kg</em></label>
+        <div class="fv-grid2">
+          <label class="fv-l">한 곳에 무거운 물건<input type="number" id="fTPkg" min="0" max="300" step="5"><em>kg</em></label>
+          <label class="fv-l">위치 (왼쪽 0~100)<input type="number" id="fTPx" min="0" max="100" step="5"><em>%</em></label>
+        </div>
+      </div>
+    </section>
+    <section class="fv-step" id="fStackStep">
+      <h3><i>5</i>위에 얹는 것</h3>
+      <div class="fv-grid2">
+        <label class="fv-l">무게<input type="number" id="fSkg" min="0" max="300" step="5"><em>kg</em></label>
+        <label class="fv-l">높이<input type="number" id="fSh" min="0" max="2000" step="10"><em>mm</em></label>
+      </div>
+      <label class="fv-l">얹는 방식<select id="fSmode">
+        <option value="ends">양쪽 옆판 위로 (수납장·가구 겹치기)</option>
+        <option value="uniform">상판에 고르게</option>
+        <option value="center">상판 가운데 한 점 (TV·화분)</option></select></label>
+    </section>
+    <section class="fv-step">
+      <h3><i id="fEnvNo">6</i>놓을 곳</h3>
+      <label class="fv-l">환경<select id="fEnv"><option value="1">실내 냉난방</option><option value="2">습도 변화 큰 실내 (주방·욕실 근처, 창고)</option><option value="3">실외·비 맞음</option></select></label>
+    </section>
+  </div>
+  <div class="fv-main">
+    <div class="fv-verdict" id="fVerdict"></div>
+    <div class="fv-kpis" id="fKpis"></div>
+    <div class="fv-cols">
+      <section class="fv-card fv-draw">
+        <div class="fv-cardhead"><h2>정면도</h2><span class="fv-legend"><i style="background:#2e7d32"></i>여유 <i style="background:#f2b134"></i>기준의 60~100% <i style="background:#c62828"></i>기준 초과</span></div>
+        <svg id="fSvg" role="img" aria-label="가구 정면도와 처짐"></svg>
+        <p class="fv-hint" id="fDrawNote"></p>
+      </section>
+      <section class="fv-card">
+        <div class="fv-cardhead"><h2>부재별 검토 <small>(10년 기준)</small></h2></div>
+        <table class="fv-mt"><thead><tr><th>부재</th><th>가장 불리한 항목</th><th>기준 대비</th></tr></thead><tbody id="fRows"></tbody></table>
+        <button type="button" class="fv-mini fv-moreb" id="fMore" hidden></button>
+        <div id="fDetail" class="fv-detail" hidden></div>
+        <p class="fv-hint">줄을 누르면 자세한 계산과 그 판재만 따로 보는 버튼이 나와요.</p>
+      </section>
+    </div>
+    <section class="fv-card" id="fTipCard">
+      <div class="fv-cardhead"><h2>넘어짐 검토</h2></div>
+      <div id="fTip"></div>
+    </section>
+    <details class="fv-card fv-more">
+      <summary>계산 방법과 가정</summary>
+      <ul>
+        <li>가구를 앞에서 본 2차원 뼈대(골조)로 보고, 부재를 절점으로 이어 행렬강성법으로 풀어요. 단순보·양단 고정보·외팔보·연속보·기둥 공식과 일치함을 확인했어요.</li>
+        <li>판정은 10년 이상 계속 올려 두는 하중 기준이에요. 처짐은 (1 + k_def)배, 강도는 k_mod(영구)/k_mod(순간)배로 Eurocode 5 계수를 써요.</li>
+        <li>기준: 가로판 처짐 ≤ 길이/240 (돌출부는 2×길이/240), 응력 ≤ 장기 강도의 60%, 세로판은 압축과 좌굴(오일러)도 봐요.</li>
+        <li>가로판은 옆판·칸막이에 핀(선반 핀) 또는 고정(홈파기·나사)으로 연결돼요. 뒤판이나 벽이 옆으로 쏠리는 것을 잡는다고 봐요.</li>
+        <li>탁자는 앞뒤 다리 한 쌍을 하나로 합쳐 앞에서 본 모양으로 계산해요. 네 모서리 받침의 판(2차원) 효과는 빠져 있어요.</li>
+        <li>원목은 옹이 없는 시편 평균값이고, 판재(PB·MDF)는 규격 최소값에 가까운 값이라 판재가 상대적으로 불리하게 나와요.</li>
+        <li>접합부(나사·다보·캠)의 강도, 뒤판 자체, 가구 전체의 흔들림 강성은 계산하지 않아요.</li>
+      </ul>
+      <p class="fv-src" id="fSrcAll"></p>
+    </details>
+  </div>
+</div>
